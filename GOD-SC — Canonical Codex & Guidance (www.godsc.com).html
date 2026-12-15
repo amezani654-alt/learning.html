@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOD-SC — Codex & Guidance (www.godsc.com)</title>
+
+  <!-- Canonical & Metadata for https://www.godsc.com/ -->
+  <link rel="canonical" href="https://www.godsc.com/" />
+  <meta name="description" content="GOD-SC (www.godsc.com) — Upper Codex reflections, Good & Bad Stories archive, and 1,000 numbered guidance treatises." />
+  <meta name="application-name" content="GOD-SC (www.godsc.com)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GOD-SC — Codex & Guidance (www.godsc.com)" />
+  <meta property="og:description" content="Structured reflections, character studies, and 1,000 numbered guidance entries at https://www.godsc.com/." />
+  <meta property="og:url" content="https://www.godsc.com/" />
+  <meta property="og:site_name" content="GOD-SC (www.godsc.com)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GOD-SC — www.godsc.com" />
+  <meta name="twitter:description" content="Upper Codex, Good & Bad Stories, and 1,000 Guidance Treatises at https://www.godsc.com/." />
+
+  <!-- Inter & Cormorant Garamond Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            gold: {
+              light: '#E6C767',
+              DEFAULT: '#D4AF37',
+              dark: '#B8860B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Crisp Editorial Aesthetic: White (#FFFFFF), Gold (#D4AF37 / #B8860B), 1px #000000 */
+    :root {
+      --bg-canvas: #FFFFFF;
+      --ink-black: #000000;
+      --gold-primary: #D4AF37;
+      --gold-deep: #B8860B;
+      --surface-tint: #FFFDF7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-black);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .editorial-box {
+      border: 1px solid #000000;
+      border-radius: 0.5rem;
+      background-color: #FFFFFF;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .editorial-box:hover {
+      border-color: #000000;
+      box-shadow: 4px 4px 0px #D4AF37;
+      transform: translate(-1px, -1px);
+    }
+
+    .gold-badge {
+      border: 1px solid #000000;
+      background: linear-gradient(135deg, #FFFDF5 0%, #F9EECC 100%);
+      color: #000000;
+    }
+
+    .btn-gold {
+      background-color: #D4AF37;
+      color: #000000;
+      border: 1px solid #000000;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-gold:hover {
+      background-color: #B8860B;
+      color: #FFFFFF;
+    }
+
+    .btn-outline-black {
+      background-color: #FFFFFF;
+      color: #000000;
+      border: 1px solid #000000;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline-black:hover {
+      background-color: #000000;
+      color: #FFFFFF;
+    }
+
+    @keyframes creatorPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(212, 175, 55, 0);
+      }
+    }
+
+    .creator-pulse {
+      animation: creatorPulse 2.4s infinite;
+    }
+
+    @keyframes loaderSpinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-ring {
+      animation: loaderSpinSlow 7s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Custom scrollbar for long treatises */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #FAF8F2;
+      border-left: 1px solid #000000;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border: 1px solid #000000;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #B8860B;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-black antialiased selection:bg-[#D4AF37] selection:text-black">
+
+  <!-- Fast Loading Screen (#godsc-loader) -->
+  <div id="godsc-loader" role="status" aria-live="polite" onclick="dismissLoader()" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 text-center cursor-pointer transition-opacity duration-300">
+    <div class="relative mb-5 flex items-center justify-center">
+      <svg class="h-24 w-24" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle class="loader-ring" cx="60" cy="60" r="52" stroke="#D4AF37" stroke-width="2" stroke-dasharray="10 6" />
+        <circle cx="60" cy="60" r="44" stroke="#000000" stroke-width="1.5" />
+        <polygon points="60,20 94,78 26,78" stroke="#000000" stroke-width="1.75" fill="#FFFDF5" />
+        <circle cx="60" cy="58" r="9" fill="#D4AF37" stroke="#000000" stroke-width="1.5" />
+        <line x1="60" y1="12" x2="60" y2="20" stroke="#B8860B" stroke-width="2" />
+        <line x1="60" y1="78" x2="60" y2="106" stroke="#B8860B" stroke-width="2" />
+      </svg>
+    </div>
+    <p class="font-serif text-3xl font-bold tracking-tight text-black">GOD-SC</p>
+    <p class="mt-1 inline-flex items-center gap-1.5 rounded-full border border-black bg-[#FFFDF5] px-3 py-0.5 text-xs font-semibold tracking-wide text-[#B8860B]">
+      <span>www.godsc.com</span>
+    </p>
+    <p class="mt-3 text-xs text-neutral-600">Initializing Codex &amp; Guidance Directory — Tap anywhere to enter</p>
+  </div>
+
+  <!-- Serbia (RS) 40-Second Lockout Overlay -->
+  <div id="rs-lockout-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-white/95 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-lg border border-black bg-white p-6 sm:p-8 shadow-[6px_6px_0px_#000000]">
+      <div class="flex items-center justify-between border-b border-black pb-3">
+        <span class="rounded bg-[#D4AF37] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-black border border-black">
+          Region Lock: Serbia (RS)
+        </span>
+        <span class="text-xs font-mono font-semibold text-[#B8860B]">www.godsc.com</span>
+      </div>
+
+      <h2 class="mt-4 font-serif text-2xl sm:text-3xl font-bold text-black">
+        40-Second Regional Lockout Active
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-neutral-700">
+        Selecting <strong class="text-black">Serbia (RS)</strong> clears any active session and enforces a 40-second cooldown lock. You may wait for the timer or unlock immediately using the authorized access password.
+      </p>
+
+      <div class="mt-5 flex items-center justify-between rounded-lg border border-black bg-[#FFFDF5] px-4 py-3">
+        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-700">Cooldown Remaining</span>
+        <span id="rs-lockout-timer" class="font-mono text-2xl font-bold text-[#B8860B]">40s</span>
+      </div>
+
+      <form id="rs-unlock-form" class="mt-5 space-y-3" onsubmit="handleRsUnlock(event)">
+        <label for="rs-unlock-password" class="block text-xs font-semibold uppercase tracking-wider text-black">
+          Override Password
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="rs-unlock-password"
+            type="password"
+            placeholder="Enter unlock password"
+            required
+            class="w-full flex-1 rounded-lg border border-black bg-white px-3.5 py-2.5 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+          <button type="submit" class="btn-gold rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
+            Unlock Now
+          </button>
+        </div>
+        <p id="rs-unlock-feedback" class="min-h-[1.25rem] text-xs font-medium text-red-700"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-black bg-white/95 backdrop-blur-xs">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand & SVG Emblem -->
+        <a href="#top" class="flex items-center gap-3 group" aria-label="GOD-SC Home — www.godsc.com">
+          <svg class="h-10 w-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="10" fill="#FFFDF5" stroke="#000000" stroke-width="1.5" />
+            <polygon points="32,11 51,45 13,45" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+            <circle cx="32" cy="34" r="6" fill="#D4AF37" stroke="#000000" stroke-width="1.5" />
+            <line x1="32" y1="45" x2="32" y2="55" stroke="#B8860B" stroke-width="2" />
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-black">GOD-SC</span>
+              <span class="hidden sm:inline-block rounded-md border border-black bg-[#FFFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#B8860B]">
+                www.godsc.com
+              </span>
+            </div>
+            <p id="header-subtitle" class="text-[11px] text-neutral-600">Codex, Character Studies &amp; 1,000 Guidance Treatises</p>
+          </div>
+        </a>
+
+        <!-- Controls: Language, Region, Auth -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- 7-Language Selector -->
+          <label class="sr-only" for="language-select">Select Language</label>
+          <select
+            id="language-select"
+            onchange="handleLanguageChange(this.value)"
+            aria-label="7-Language Selector"
+            class="rounded-lg border border-black bg-white px-2.5 py-2 text-xs font-semibold text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37] cursor-pointer"
+          >
+            <option value="EN">EN — English</option>
+            <option value="SQ">SQ — Shqip</option>
+            <option value="DE">DE — Deutsch</option>
+            <option value="TR">TR — Türkçe</option>
+            <option value="RU">RU — Русский</option>
+            <option value="AR">AR — العربية</option>
+            <option value="FR">FR — Français</option>
+          </select>
+
+          <!-- 10-Region Selector -->
+          <label class="sr-only" for="region-select">Select Region</label>
+          <select
+            id="region-select"
+            onchange="handleRegionChange(this.value)"
+            aria-label="10-Region Selector"
+            class="rounded-lg border border-black bg-white px-2.5 py-2 text-xs font-semibold text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37] cursor-pointer"
+          >
+            <option value="AL">AL — Albania</option>
+            <option value="XK">XK — Kosovo</option>
+            <option value="DE">DE — Germany</option>
+            <option value="TR">TR — Turkey</option>
+            <option value="US">US — United States</option>
+            <option value="RU">RU — Russia</option>
+            <option value="SA">SA — Saudi Arabia</option>
+            <option value="CH">CH — Switzerland</option>
+            <option value="GB">GB — United Kingdom</option>
+            <option value="RS">RS — Serbia</option>
+          </select>
+
+          <!-- Session Status / Sign In Trigger -->
+          <button
+            id="auth-trigger-btn"
+            type="button"
+            onclick="openAuthModal()"
+            class="btn-gold rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer"
+          >
+            Sign In / Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regional Banner -->
+    <div id="regional-banner" class="border-t border-black bg-[#FFFDF5] px-4 py-1.5 text-center text-xs text-black">
+      <span class="font-semibold text-[#B8860B]">Region Dispatch (AL — Albania):</span>
+      <span id="regional-banner-text">Canonical edition active at https://www.godsc.com/ · Local session storage ready.</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+
+    <!-- Hero Section with www.godsc.com Pill/Badge -->
+    <section class="editorial-box p-6 sm:p-10 bg-white">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="gold-badge inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-bold tracking-wide">
+              <span class="h-2 w-2 rounded-full bg-[#B8860B]"></span>
+              <span>www.godsc.com</span>
+            </span>
+            <span class="rounded-full border border-black bg-white px-3 py-1 text-xs font-medium text-neutral-700">
+              https://www.godsc.com/
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="font-serif text-3xl sm:text-5xl font-bold leading-tight tracking-tight text-black">
+            Disciplined Judgment, Clear Character, and 1,000 Numbered Treatises.
+          </h1>
+
+          <p id="hero-lead" class="text-sm sm:text-base leading-relaxed text-neutral-700">
+            Welcome to <strong>GOD-SC</strong> (<a href="https://www.godsc.com/" class="underline decoration-[#D4AF37] decoration-2 underline-offset-4 font-semibold text-black">www.godsc.com</a>). Examine six foundational codex reflections, compare contrasting historical and mythic figures in Good &amp; Bad Stories, and navigate all 1,000 numbered guidance entries.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap lg:flex-col gap-3 shrink-0">
+          <a href="#upper-codex" class="btn-gold rounded-lg px-4 py-2.5 text-center text-xs sm:text-sm font-semibold">
+            Explore Upper Codex (#0001–#0006)
+          </a>
+          <a href="#guidance-directory" class="btn-outline-black rounded-lg px-4 py-2.5 text-center text-xs sm:text-sm font-semibold">
+            Browse 1,000 Guidance Boxes
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Six Upper Codex Textboxes (#0001–#0006) -->
+    <section id="upper-codex" aria-labelledby="upper-codex-heading" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-black pb-3">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B8860B]">Foundational Pillars · www.godsc.com</p>
+          <h2 id="upper-codex-heading" class="font-serif text-2xl sm:text-3xl font-bold text-black">
+            Upper Codex Textboxes (#0001–#0006)
+          </h2>
+        </div>
+        <p class="text-xs text-neutral-600">Select any codex box to open its full structural breakdown.</p>
+      </div>
+
+      <div id="upper-codex-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 5. Good Stories & Bad Stories Selector -->
+    <section id="stories-section" aria-labelledby="stories-heading" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B8860B]">Character Archive</p>
+          <h2 id="stories-heading" class="font-serif text-2xl sm:text-3xl font-bold text-black">
+            Good Stories &amp; Bad Stories
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-neutral-600">
+            Good Stories include interactive zoom and rotation controls; Bad Stories open in a clean, distraction-free reading mode.
+          </p>
+        </div>
+
+        <!-- Mode Switcher -->
+        <div class="inline-flex rounded-lg border border-black bg-[#FFFDF5] p-1 self-start md:self-auto" role="tablist" aria-label="Story Archive Mode">
+          <button
+            id="tab-good-stories"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            onclick="switchStoryMode('good')"
+            class="rounded-md px-4 py-2 text-xs sm:text-sm font-semibold btn-gold cursor-pointer"
+          >
+            Good Stories
+          </button>
+          <button
+            id="tab-bad-stories"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchStoryMode('bad')"
+            class="rounded-md px-4 py-2 text-xs sm:text-sm font-semibold text-black hover:bg-white cursor-pointer"
+          >
+            Bad Stories
+          </button>
+        </div>
+      </div>
+
+      <div id="stories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 6. Middle Directory of 1,000 Numbered Guidance Boxes (#0001–#1000) -->
+    <section id="guidance-directory" aria-labelledby="directory-heading" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-black pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B8860B]">Complete Numbered Index · #0001–#1000</p>
+          <h2 id="directory-heading" class="font-serif text-2xl sm:text-3xl font-bold text-black">
+            1,000 Numbered Guidance Boxes
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-neutral-600">
+            Every entry opens a structured I–VIII Roman-numeral treatise modal.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="directory-stats" class="rounded-lg border border-black bg-[#FFFDF5] px-3 py-2 text-xs font-semibold text-black">
+            Showing 1–24 of 1,000
+          </span>
+          <button
+            id="toggle-show-all-btn"
+            type="button"
+            onclick="toggleShowAll1000()"
+            class="btn-outline-black rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer"
+          >
+            Show All 1,000
+          </button>
+        </div>
+      </div>
+
+      <!-- Search, Category Chips & Quick-Jump Ranges -->
+      <div class="editorial-box p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <label for="guidance-search" class="sr-only">Search guidance boxes by number, title, or theme</label>
+            <input
+              id="guidance-search"
+              type="search"
+              oninput="handleGuidanceFilterChange()"
+              placeholder="Search #0001–#1000 by number (e.g. 0042 or 512), principle, or topic..."
+              class="w-full rounded-lg border border-black bg-white px-3.5 py-2.5 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="resetGuidanceFilters()"
+            class="btn-outline-black rounded-lg px-4 py-2.5 text-xs font-semibold cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Category Chips -->
+        <div id="category-chips" class="flex flex-wrap gap-2" role="group" aria-label="Guidance Categories">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Quick-Jump Ranges -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-neutral-200">
+          <span class="mr-1 text-[11px] font-bold uppercase tracking-wider text-neutral-600">Quick Jump:</span>
+          <button type="button" onclick="jumpToRange(1)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0001–100</button>
+          <button type="button" onclick="jumpToRange(101)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0101–200</button>
+          <button type="button" onclick="jumpToRange(201)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0201–300</button>
+          <button type="button" onclick="jumpToRange(301)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0301–400</button>
+          <button type="button" onclick="jumpToRange(401)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0401–500</button>
+          <button type="button" onclick="jumpToRange(501)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0501–600</button>
+          <button type="button" onclick="jumpToRange(601)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0601–700</button>
+          <button type="button" onclick="jumpToRange(701)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0701–800</button>
+          <button type="button" onclick="jumpToRange(801)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0801–900</button>
+          <button type="button" onclick="jumpToRange(901)" class="rounded border border-black bg-white px-2.5 py-1 text-xs font-mono font-semibold hover:bg-[#D4AF37] cursor-pointer">#0901–1000</button>
+        </div>
+      </div>
+
+      <!-- Guidance Boxes Grid -->
+      <div id="guidance-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Pagination & Page Jump Controls -->
+      <div id="pagination-controls" class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black pt-4">
+        <div class="flex items-center gap-2">
+          <button
+            id="prev-page-btn"
+            type="button"
+            onclick="changePage(-1)"
+            class="btn-outline-black rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer"
+          >
+            Previous
+          </button>
+          <span id="page-indicator" class="px-2 text-xs font-mono font-semibold text-black">Page 1 of 42</span>
+          <button
+            id="next-page-btn"
+            type="button"
+            onclick="changePage(1)"
+            class="btn-outline-black rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer"
+          >
+            Next
+          </button>
+        </div>
+
+        <form class="flex items-center gap-2" onsubmit="handlePageJump(event)">
+          <label for="page-jump-input" class="text-xs font-semibold text-black">Jump to page:</label>
+          <input
+            id="page-jump-input"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="1"
+            class="w-20 rounded-lg border border-black bg-white px-2.5 py-1.5 text-xs font-mono text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+          <button type="submit" class="btn-gold rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer">
+            Go
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. Persistent Contact Us Section -->
+    <section id="contact-section" aria-labelledby="contact-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-5 editorial-box p-6 bg-[#FFFDF5] space-y-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#B8860B]">Direct Dispatch</p>
+        <h2 id="contact-heading" class="font-serif text-2xl sm:text-3xl font-bold text-black">Contact GOD-SC</h2>
+        <p class="text-sm leading-relaxed text-neutral-700">
+          Submit reflections, corrections, or correspondence routed to <strong class="text-black">cserbiano909@gmail.com</strong>. Messages are saved persistently in your browser via <code class="rounded bg-white px-1.5 py-0.5 border border-black text-xs">localStorage</code>.
+        </p>
+        <div class="rounded-lg border border-black bg-white p-3.5 text-xs space-y-1">
+          <div class="font-semibold text-black">Canonical Dispatch Target</div>
+          <div class="font-mono text-[#B8860B]">cserbiano909@gmail.com</div>
+          <div class="text-neutral-600 pt-1">Canonical Portal: <span class="font-semibold text-black">https://www.godsc.com/</span></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 editorial-box p-6 space-y-5">
+        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-black mb-1">Your Name</label>
+              <input
+                id="contact-name"
+                type="text"
+                required
+                placeholder="Full name"
+                class="w-full rounded-lg border border-black bg-white px-3.5 py-2.5 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+              />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-black mb-1">Reply Email</label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full rounded-lg border border-black bg-white px-3.5 py-2.5 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-black mb-1">Subject</label>
+            <input
+              id="contact-subject"
+              type="text"
+              required
+              placeholder="Codex note, treatise reference (#0001–#1000), or inquiry"
+              class="w-full rounded-lg border border-black bg-white px-3.5 py-2.5 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            />
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-black mb-1">Message</label>
+            <textarea
+              id="contact-message"
+              rows="4"
+              required
+              placeholder="Write your message for cserbiano909@gmail.com..."
+              class="w-full rounded-lg border border-black bg-white px-3.5 py-2.5 text-sm text-black focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="submit" class="btn-gold rounded-lg px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer">
+              Save &amp; Dispatch to cserbiano909@gmail.com
+            </button>
+            <span id="contact-status" class="text-xs font-semibold text-[#B8860B]"></span>
+          </div>
+        </form>
+
+        <!-- Saved Local Messages Log -->
+        <div class="border-t border-black pt-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-black">
+              Saved Messages (<span id="saved-messages-count">0</span>)
+            </h3>
+            <button
+              type="button"
+              onclick="clearSavedMessages()"
+              class="text-xs font-semibold text-neutral-600 hover:text-black underline cursor-pointer"
+            >
+              Clear Log
+            </button>
+          </div>
+          <div id="saved-messages-list" class="max-h-56 overflow-y-auto custom-scroll space-y-2 pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with www.godsc.com Pill/Badge & Creator Credits -->
+  <footer class="mt-16 border-t border-black bg-[#FFFDF5]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-serif text-xl font-bold text-black">GOD-SC</span>
+            <a
+              href="https://www.godsc.com/"
+              class="gold-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold text-black hover:bg-[#D4AF37]"
+            >
+              <span>www.godsc.com</span>
+            </a>
+          </div>
+          <p class="text-xs text-neutral-600">
+            Canonical URL: <span class="font-mono font-semibold text-black">https://www.godsc.com/</span> · Dispatch: <span class="font-mono">cserbiano909@gmail.com</span>
+          </p>
+        </div>
+
+        <!-- Creator Credits with Pulse Animation -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://www.tiktok.com/@bzastro"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-pulse inline-flex items-center gap-2 rounded-full border border-black bg-white px-4 py-2 text-xs font-bold text-black hover:bg-[#D4AF37]"
+          >
+            <span class="h-2 w-2 rounded-full bg-[#B8860B]"></span>
+            <span>TikTok @bzastro</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/@BzAstro"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="creator-pulse inline-flex items-center gap-2 rounded-full border border-black bg-white px-4 py-2 text-xs font-bold text-black hover:bg-[#D4AF37]"
+          >
+            <span class="h-2 w-2 rounded-full bg-black"></span>
+            <span>YouTube @BzAstro</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Backdrop & Container -->
+  <div id="app-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-lg border border-black bg-white shadow-[8px_8px_0px_#D4AF37]">
+      <div class="flex items-start justify-between gap-4 border-b border-black bg-[#FFFDF5] px-5 py-4 rounded-t-lg">
+        <div>
+          <p id="modal-eyebrow" class="text-[11px] font-bold uppercase tracking-widest text-[#B8860B]">www.godsc.com</p>
+          <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-black">Modal Title</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          aria-label="Close modal"
+          class="btn-outline-black rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer shrink-0"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <div id="modal-body" class="overflow-y-auto custom-scroll p-5 sm:p-6 space-y-4 text-sm leading-relaxed text-neutral-800">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. STATE & STORAGE KEYS FOR GOD-SC (https://www.godsc.com/)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      session: 'godsc_session_v1',
+      language: 'godsc_lang_v1',
+      region: 'godsc_region_v1',
+      messages: 'godsc_messages_v1',
+      rsLockUntil: 'godsc_rs_lock_until_v1',
+    };
+
+    const APP_STATE = {
+      language: localStorage.getItem(STORAGE_KEYS.language) || 'EN',
+      region: localStorage.getItem(STORAGE_KEYS.region) || 'AL',
+      storyMode: 'good',
+      goodZoom: 1,
+      goodRotate: 0,
+      guidancePage: 1,
+      guidancePerPage: 24,
+      showAll1000: false,
+      selectedCategory: 'All',
+      searchQuery: '',
+      rsTimerInterval: null,
+    };
+
+    // =========================================================================
+    // 2. SIX UPPER CODEX TEXTBOXES (#0001–#0006) — FRESH ORIGINAL VOICE
+    // =========================================================================
+    const UPPER_CODEX_ITEMS = [
+      {
+        code: '#0001',
+        tag: 'Foundation',
+        title: 'Standing on Unshakeable Ground',
+        summary: 'Real stability is built before the storm arrives, out of quiet habits that do not depend on applause or favorable weather.',
+        reflection: 'When external plans shift without warning, only what was anchored in principle holds weight. Groundedness is not stiffness; it is knowing what remains true when noise rises.',
+        practice: 'Identify one non-negotiable standard for your week and protect it before reacting to urgent distractions.',
+        maxim: 'A firm foundation needs no broadcast to prove its depth.'
+      },
+      {
+        code: '#0002',
+        tag: 'Temperament',
+        title: 'The Hidden Tax of Haste & Bitterness',
+        summary: 'Rushing and nursing resentment both charge interest later—one in avoidable errors, the other in clouded sight.',
+        reflection: 'Haste treats every moment as a race to finish rather than a place to perceive accurately. Bitterness keeps an old injury alive at the expense of today’s clarity.',
+        practice: 'Pause for sixty seconds before sending a sharp reply or committing to a hurried decision.',
+        maxim: 'Speed without clarity lengthens the return trip.'
+      },
+      {
+        code: '#0003',
+        tag: 'Endurance',
+        title: 'Small Steps Under Pressure',
+        summary: 'Heavy seasons reward measured, repeatable actions rather than dramatic bursts followed by exhaustion.',
+        reflection: 'Pressure tempts us to demand total resolution in a single stroke. Steady progress comes from completing the next honest step cleanly and leaving room to breathe.',
+        practice: 'Break a daunting task into a single thirty-minute block with a clear finish line.',
+        maxim: 'Measured steps outlast frantic sprints.'
+      },
+      {
+        code: '#0004',
+        tag: 'Independence',
+        title: 'Beyond Applause',
+        summary: 'Work done merely to be seen shrinks to the size of the crowd; work done for truth keeps its stature in solitude.',
+        reflection: 'Approval is a weathervane, not a compass. When praise becomes the primary reward, we begin editing our convictions to match passing moods.',
+        practice: 'Complete one act of care or craft today with zero expectation of recognition.',
+        maxim: 'Do the work that still stands when nobody is watching.'
+      },
+      {
+        code: '#0005',
+        tag: 'Time & Measure',
+        title: 'Every Hour as a Turning Point',
+        summary: 'A life turns not only on rare milestones, but on how ordinary hours are spent when nobody calls them historic.',
+        reflection: 'Waiting for a grand moment postpones responsibility. Every hour offers a small pivot toward order, patience, and usefulness.',
+        practice: 'Audit one hour of your day and align it deliberately with your highest priority.',
+        maxim: 'Ordinary hours decide extraordinary seasons.'
+      },
+      {
+        code: '#0006',
+        tag: 'Character',
+        title: 'Quiet Integrity',
+        summary: 'Integrity shows most plainly in small keepings of word, fairness when unchecked, and honesty when convenient.',
+        reflection: 'Grand declarations cost little; consistent conduct under mild friction reveals what we actually value. Quiet integrity earns trust without demanding it.',
+        practice: 'Keep every minor promise you make today, including the ones made to yourself.',
+        maxim: 'Character is proven by what you refuse to bend.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. GOOD STORIES & BAD STORIES ARCHIVE
+    // =========================================================================
+    const GOOD_STORIES = [
+      {
+        id: 'michelangelo',
+        name: 'Michelangelo',
+        era: 'Renaissance Sculptor & Architect',
+        archetype: 'Patient Craft & Liberation of Form',
+        summary: 'Michelangelo approached marble not as raw stone to overpower, but as form waiting to be freed through disciplined observation and endurance.',
+        lesson: 'Mastery requires reverence for the material, willingness to endure physical strain, and patience to carve away excess without haste.'
+      },
+      {
+        id: 'marcus-aurelius',
+        name: 'Marcus Aurelius',
+        era: 'Roman Emperor & Stoic Thinker',
+        archetype: 'Duty Without Vanity',
+        summary: 'Writing private reflections in camp journals, Marcus Aurelius reminded himself to serve the common good with fairness while holding supreme power lightly.',
+        lesson: 'Authority is a temporary trust; self-command and kindness remain the true measure of leadership.'
+      },
+      {
+        id: 'rumi',
+        name: 'Rumi',
+        era: 'Poet & Spiritual Teacher',
+        archetype: 'Inner Stillness & Transformation',
+        summary: 'Through verse and parable, Rumi turned grief, longing, and everyday encounters into avenues of inward awakening and compassion.',
+        lesson: 'Pain and longing can widen the heart rather than harden it when met with presence and openness.'
+      },
+      {
+        id: 'ibn-sina',
+        name: 'Ibn Sina (Avicenna)',
+        era: 'Physician & Polymath',
+        archetype: 'Systematic Inquiry & Resilience',
+        summary: 'Amid political upheaval and constant travel, Ibn Sina synthesized medicine, logic, and philosophy into enduring works of study.',
+        lesson: 'Disciplined intellect thrives when curiosity is paired with methodical order even in unstable times.'
+      },
+      {
+        id: 'salah-ad-din',
+        name: 'Salah ad-Din',
+        era: 'Statesman & Military Leader',
+        archetype: 'Restraint, Honor & Generosity',
+        summary: 'Remembered across chronicles for composure, keeping word, and magnanimity toward adversaries, Salah ad-Din demonstrated strength tempered by chivalry.',
+        lesson: 'True strength is measured by restraint in victory and fidelity to one’s word.'
+      }
+    ];
+
+    const BAD_STORIES = [
+      {
+        id: 'medusa',
+        name: 'Medusa',
+        era: 'Mythic Figure',
+        archetype: 'Petrifaction & Unhealed Wrath',
+        summary: 'In classical myth, Medusa’s gaze turns beholders to stone—a stark image of how unhealed pain and hardened resentment freeze connection.',
+        lesson: 'Unresolved bitterness can turn every encounter into defense and petrification.'
+      },
+      {
+        id: 'lucifer',
+        name: 'Lucifer',
+        era: 'Symbolic / Theological Tradition',
+        archetype: 'Pride & Refusal of Measure',
+        summary: 'In tradition, the fall stems from elevated pride—refusing rightful place and seeking exaltation above order.',
+        lesson: 'Pride mistakes brilliance for self-sufficiency and invites its own undoing.'
+      },
+      {
+        id: 'cain',
+        name: 'Cain',
+        era: 'Primeval Narrative',
+        archetype: 'Envy & Unchecked Anger',
+        summary: 'Confronted with comparison and wounded pride, Cain lets envy fester instead of mastering the impulse at the threshold.',
+        lesson: 'Unchecked jealousy breeds destructive action when left unexamined early.'
+      },
+      {
+        id: 'icarus',
+        name: 'Icarus',
+        era: 'Mythic Figure',
+        archetype: 'Overreach & Ignored Limits',
+        summary: 'Given wings crafted with wax and feathers, Icarus flies too close to the sun, forgetting the boundary that keeps flight safe.',
+        lesson: 'Ignoring limits in pursuit of thrill forfeits the very means that sustain you.'
+      },
+      {
+        id: 'pharaoh',
+        name: 'Pharaoh',
+        era: 'Ancient Narrative Tradition',
+        archetype: 'Hardened Heart & Stubbornness',
+        summary: 'Repeatedly presented with clear warnings and signs, Pharaoh hardens his resolve to cling to control at heavy cost.',
+        lesson: 'Stubborn refusal to learn turns repeated warnings into avoidable ruin.'
+      }
+    ];
+
+    // =========================================================================
+    // 4. 1,000 NUMBERED GUIDANCE BOXES (#0001–#1000) & CATEGORIES
+    // =========================================================================
+    const GUIDANCE_CATEGORIES = [
+      'All',
+      'Clarity',
+      'Discipline',
+      'Courage',
+      'Relationships',
+      'Work & Craft',
+      'Adversity',
+      'Wisdom'
+    ];
+
+    const GUIDANCE_THEMES = {
+      Clarity: ['Seeing Clearly Without Noise', 'Separating Fact From Assumption', 'Quiet Attention in Decision', 'Naming the Real Question'],
+      Discipline: ['Keeping Small Promises', 'Rhythm Over Impulse', 'Finishing What Was Started', 'Boundaries That Protect Focus'],
+      Courage: ['Speaking Plainly With Calm', 'Stepping Into Unfamiliar Ground', 'Refusing Dishonest Shortcuts', 'Standing Firm Under Scrutiny'],
+      Relationships: ['Listening Before Defending', 'Generosity Without Scorekeeping', 'Repairing Friction Promptly', 'Respecting Another’s Pace'],
+      'Work & Craft': ['Honest Execution at Scale', 'Refining the overlooked Detail', 'Building Tools That Last', 'Service Behind the Result'],
+      Adversity: ['Steady Breathing in Setbacks', 'Extracting Lesson From Loss', 'Patience When Progress Is Slow', 'Composure Under Pressure'],
+      Wisdom: ['Proportion in All Things', 'Humility Before Complexity', 'Long Horizon Judgment', 'Aligning Means With Ends']
+    };
+
+    function getGuidanceEntry(num) {
+      const catIndex = (num - 1) % (GUIDANCE_CATEGORIES.length - 1);
+      const category = GUIDANCE_CATEGORIES[catIndex + 1];
+      const themeList = GUIDANCE_THEMES[category];
+      const theme = themeList[(num - 1) % themeList.length];
+      const code = '#' + String(num).padStart(4, '0');
+      return {
+        num,
+        code,
+        category,
+        title: `${theme} (${code})`,
+        summary: `Guidance treatise ${code} on ${category.toLowerCase()} — ${theme.toLowerCase()} for steady action at www.godsc.com.`
+      };
+    }
+
+    function buildRomanTreatise(entry) {
+      const { code, category, title, num } = entry;
+      return [
+        {
+          numeral: 'I',
+          heading: 'Premise & Orientation',
+          text: `Treatise ${code} belongs to the ${category} order of GOD-SC (www.godsc.com). It addresses "${title.replace(/\s*\(#\d+\)$/, '')}" as a practical discipline rather than an abstract slogan.`
+        },
+        {
+          numeral: 'II',
+          heading: 'Common Distortion',
+          text: `When pressure rises, people routinely distort ${category.toLowerCase()} either by over-complicating simple steps or by acting impulsively without checking their footing.`
+        },
+        {
+          numeral: 'III',
+          heading: 'Core Principle',
+          text: `Principle #${num}: Keep your primary aim clear, strip away performative noise, and measure each move by whether it strengthens durable order.`
+        },
+        {
+          numeral: 'IV',
+          heading: 'Observation in Daily Life',
+          text: `Watch how small habits compound across weeks. What looks minor in a single afternoon often determines whether a person remains steady or scattered.`
+        },
+        {
+          numeral: 'V',
+          heading: 'Counter-Pressure & Temptation',
+          text: `Expect moments where shortcuts look attractive or patience feels costly. Holding steady in that exact interval is where real competence forms.`
+        },
+        {
+          numeral: 'VI',
+          heading: 'Actionable Protocol',
+          text: `Apply ${code} today by choosing one concrete action aligned with ${category.toLowerCase()}, executing it cleanly, and reviewing the outcome without self-deception.`
+        },
+        {
+          numeral: 'VII',
+          heading: 'Relational & Civic Effect',
+          text: `Disciplined conduct rarely stays isolated; clarity and fairness in one person steady the environment around them and reduce avoidable friction.`
+        },
+        {
+          numeral: 'VIII',
+          heading: 'Closing Seal (www.godsc.com)',
+          text: `Recorded under GOD-SC (${code}) at https://www.godsc.com/. Return to this treatise whenever clarity needs to be restored.`
+        }
+      ];
+    }
+
+    // =========================================================================
+    // 5. LOCALIZATION & 10-REGION DISPATCH DATA
+    // =========================================================================
+    const LANGUAGE_STRINGS = {
+      EN: {
+        subtitle: 'Codex, Character Studies & 1,000 Guidance Treatises',
+        heroTitle: 'Disciplined Judgment, Clear Character, and 1,000 Numbered Treatises.',
+        heroLead: 'Welcome to GOD-SC (www.godsc.com). Examine six foundational codex reflections, compare contrasting historical and mythic figures in Good & Bad Stories, and navigate all 1,000 numbered guidance entries.'
+      },
+      SQ: {
+        subtitle: 'Kodiksi, Studime Karakteri & 1,000 Traktate Udhëzimi',
+        heroTitle: 'Gjykimi i Disiplinuar, Karakteri i Qartë dhe 1,000 Traktate të Numëruara.',
+        heroLead: 'Mirësevini në GOD-SC (www.godsc.com). Shqyrtoni gjashtë reflektime themelore të kodiksit, krahasoni figura te Tregimet e Mira & të Këqija dhe shfletoni 1,000 udhëzimet.'
+      },
+      DE: {
+        subtitle: 'Kodex, Charakterstudien & 1.000 Nummerierte Abhandlungen',
+        heroTitle: 'Diszipliniertes Urteil, Klarer Charakter und 1.000 Nummerierte Abhandlungen.',
+        heroLead: 'Willkommen bei GOD-SC (www.godsc.com). Entdecken Sie sechs Kodex-Reflexionen, Gute & Schlechte Geschichten sowie alle 1.000 nummerierten Leitlinien.'
+      },
+      TR: {
+        subtitle: 'Kodeks, Karakter İncelemeleri & 1.000 Numaralı Rehber',
+        heroTitle: 'Disiplinli Muhakeme, Berrak Karakter ve 1.000 Numaralı Metin.',
+        heroLead: 'GOD-SC (www.godsc.com) platformuna hoş geldiniz. Altı temel kodeks metnini, İyi ve Kötü Hikâyeleri ve 1.000 numaralı rehber kutusunu inceleyin.'
+      },
+      RU: {
+        subtitle: 'Кодекс, Разборы Характера и 1 000 Нумерованных Трактатов',
+        heroTitle: 'Дисциплинированное Суждение, Ясный Характер и 1 000 Трактатов.',
+        heroLead: 'Добро пожаловать в GOD-SC (www.godsc.com). Изучите шесть размышлений Кодекса, Добрые и Злые Истории и каталог из 1 000 нумерованных наставлений.'
+      },
+      AR: {
+        subtitle: 'المدونة ودراسات الشخصيات و1,000 رسالة إرشادية مرقمة',
+        heroTitle: 'حكم منضبط وشخصية واضحة و1,000 رسالة إرشادية مرقمة.',
+        heroLead: 'مرحبًا بكم في GOD-SC (www.godsc.com). استعرض تأملات المدونة الستة، والقصص الحسنة والسيئة، ودليل الإرشادات المرقمة الألف.'
+      },
+      FR: {
+        subtitle: 'Codex, Études de Caractère & 1 000 Traités Numérotés',
+        heroTitle: 'Jugement Discipliné, Caractère Clair et 1 000 Traités Numérotés.',
+        heroLead: 'Bienvenue sur GOD-SC (www.godsc.com). Parcourez six réflexions du Codex, les Bonnes et Mauvaises Histoires et les 1 000 entrées numérotées.'
+      }
+    };
+
+    const REGION_BANNERS = {
+      AL: 'AL — Albania · Canonical portal https://www.godsc.com/ active.',
+      XK: 'XK — Kosovo · Canonical portal https://www.godsc.com/ active.',
+      DE: 'DE — Germany · Canonical portal https://www.godsc.com/ active.',
+      TR: 'TR — Turkey · Canonical portal https://www.godsc.com/ active.',
+      US: 'US — United States · Canonical portal https://www.godsc.com/ active.',
+      RU: 'RU — Russia · Canonical portal https://www.godsc.com/ active.',
+      SA: 'SA — Saudi Arabia · Canonical portal https://www.godsc.com/ active.',
+      CH: 'CH — Switzerland · Canonical portal https://www.godsc.com/ active.',
+      GB: 'GB — United Kingdom · Canonical portal https://www.godsc.com/ active.',
+      RS: 'RS — Serbia · 40-second regional lockout protocol governs session access.'
+    };
+
+    // =========================================================================
+    // 6. LOADER & SERBIA (RS) 40-SECOND LOCKOUT LOGIC
+    // =========================================================================
+    function dismissLoader() {
+      const loader = document.getElementById('godsc-loader');
+      if (!loader || loader.dataset.dismissed === 'true') return;
+      loader.dataset.dismissed = 'true';
+      loader.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        loader.classList.add('hidden');
+      }, 280);
+    }
+
+    function clearActiveSession() {
+      localStorage.removeItem(STORAGE_KEYS.session);
+      renderSessionButton();
+    }
+
+    function triggerRsLockout(remainingSeconds = 40) {
+      clearActiveSession();
+      const lockUntil = Date.now() + remainingSeconds * 1000;
+      localStorage.setItem(STORAGE_KEYS.rsLockUntil, String(lockUntil));
+      showRsLockoutOverlay();
+    }
+
+    function showRsLockoutOverlay() {
+      const overlay = document.getElementById('rs-lockout-overlay');
+      const timerEl = document.getElementById('rs-lockout-timer');
+      const feedbackEl = document.getElementById('rs-unlock-feedback');
+      if (feedbackEl) feedbackEl.textContent = '';
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      if (APP_STATE.rsTimerInterval) {
+        clearInterval(APP_STATE.rsTimerInterval);
+      }
+
+      const updateCountdown = () => {
+        const lockUntil = Number(localStorage.getItem(STORAGE_KEYS.rsLockUntil) || '0');
+        const diffSec = Math.ceil((lockUntil - Date.now()) / 1000);
+        if (diffSec <= 0) {
+          unlockRsOverlay();
+          return;
+        }
+        if (timerEl) timerEl.textContent = `${diffSec}s`;
+      };
+
+      updateCountdown();
+      APP_STATE.rsTimerInterval = setInterval(updateCountdown, 250);
+    }
+
+    function unlockRsOverlay() {
+      if (APP_STATE.rsTimerInterval) {
+        clearInterval(APP_STATE.rsTimerInterval);
+        APP_STATE.rsTimerInterval = null;
+      }
+      localStorage.removeItem(STORAGE_KEYS.rsLockUntil);
+      const overlay = document.getElementById('rs-lockout-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function handleRsUnlock(event) {
+      event.preventDefault();
+      const input = document.getElementById('rs-unlock-password');
+      const feedback = document.getElementById('rs-unlock-feedback');
+      const entered = (input.value || '').trim();
+
+      if (entered === 'GodSC') {
+        input.value = '';
+        feedback.textContent = '';
+        unlockRsOverlay();
+      } else {
+        feedback.textContent = 'Invalid unlock password. Please try again or wait for the 40-second timer.';
+      }
+    }
+
+    function checkPersistedRsLock() {
+      const lockUntil = Number(localStorage.getItem(STORAGE_KEYS.rsLockUntil) || '0');
+      if (lockUntil > Date.now()) {
+        showRsLockoutOverlay();
+      } else if (lockUntil > 0) {
+        localStorage.removeItem(STORAGE_KEYS.rsLockUntil);
+      }
+    }
+
+    // =========================================================================
+    // 7. LANGUAGE, REGION & AUTHENTICATION SESSION
+    // =========================================================================
+    function handleLanguageChange(lang) {
+      APP_STATE.language = LANGUAGE_STRINGS[lang] ? lang : 'EN';
+      localStorage.setItem(STORAGE_KEYS.language, APP_STATE.language);
+      applyLanguageStrings();
+    }
+
+    function applyLanguageStrings() {
+      const pack = LANGUAGE_STRINGS[APP_STATE.language] || LANGUAGE_STRINGS.EN;
+      const select = document.getElementById('language-select');
+      if (select) select.value = APP_STATE.language;
+
+      const subEl = document.getElementById('header-subtitle');
+      const heroTitleEl = document.getElementById('hero-title');
+      const heroLeadEl = document.getElementById('hero-lead');
+
+      if (subEl) subEl.textContent = pack.subtitle;
+      if (heroTitleEl) heroTitleEl.textContent = pack.heroTitle;
+      if (heroLeadEl) {
+        heroLeadEl.innerHTML = pack.heroLead.replace(
+          'www.godsc.com',
+          '<a href="https://www.godsc.com/" class="underline decoration-[#D4AF37] decoration-2 underline-offset-4 font-semibold text-black">www.godsc.com</a>'
+        );
+      }
+    }
+
+    function handleRegionChange(regionCode) {
+      APP_STATE.region = REGION_BANNERS[regionCode] ? regionCode : 'AL';
+      localStorage.setItem(STORAGE_KEYS.region, APP_STATE.region);
+      applyRegionBanner();
+
+      if (APP_STATE.region === 'RS') {
+        triggerRsLockout(40);
+      }
+    }
+
+    function applyRegionBanner() {
+      const select = document.getElementById('region-select');
+      if (select) select.value = APP_STATE.region;
+      const bannerText = document.getElementById('regional-banner-text');
+      if (bannerText) {
+        bannerText.textContent = REGION_BANNERS[APP_STATE.region] || REGION_BANNERS.AL;
+      }
+    }
+
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.session);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderSessionButton() {
+      const btn = document.getElementById('auth-trigger-btn');
+      const session = getSession();
+      if (!btn) return;
+      if (session && session.username) {
+        btn.textContent = `Account: ${session.username}`;
+      } else {
+        btn.textContent = 'Sign In / Sign Up';
+      }
+    }
+
+    function openAuthModal() {
+      const session = getSession();
+      const bodyHtml = `
+        <div class="space-y-4">
+          ${session ? `
+            <div class="rounded-lg border border-black bg-[#FFFDF5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Active Local Session</p>
+                <p class="font-semibold text-black">${escapeHtml(session.username)} (${escapeHtml(session.email)})</p>
+              </div>
+              <button type="button" onclick="signOutSession()" class="btn-outline-black rounded-lg px-3.5 py-2 text-xs font-semibold cursor-pointer">
+                Sign Out
+              </button>
+            </div>
+          ` : ''}
+
+          <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-black mb-1" for="auth-mode">Mode</label>
+                <select id="auth-mode" class="w-full rounded-lg border border-black bg-white px-3 py-2 text-sm text-black">
+                  <option value="signin">Sign In</option>
+                  <option value="signup">Sign Up</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-black mb-1" for="auth-username">Display Name / Handle</label>
+                <input id="auth-username" type="text" required value="${session ? escapeHtml(session.username) : ''}" placeholder="e.g. Reader_01" class="w-full rounded-lg border border-black bg-white px-3 py-2 text-sm text-black" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-black mb-1" for="auth-email">Email Address</label>
+              <input id="auth-email" type="email" required value="${session ? escapeHtml(session.email) : ''}" placeholder="name@domain.com" class="w-full rounded-lg border border-black bg-white px-3 py-2 text-sm text-black" />
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs text-neutral-600">Stored locally on www.godsc.com</span>
+              <button type="submit" class="btn-gold rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer">
+                Save Session
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      openModal({
+        eyebrow: 'Session Manager · www.godsc.com',
+        title: 'Sign In / Sign Up',
+        bodyHtml,
+      });
+    }
+
+    function handleAuthSubmit(event) {
+      event.preventDefault();
+      const mode = document.getElementById('auth-mode').value;
+      const username = document.getElementById('auth-username').value.trim();
+      const email = document.getElementById('auth-email').value.trim();
+      if (!username || !email) return;
+
+      const sessionObj = {
+        mode,
+        username,
+        email,
+        updatedAt: new Date().toISOString(),
+      };
+      localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(sessionObj));
+      renderSessionButton();
+      closeModal();
+    }
+
+    function signOutSession() {
+      clearActiveSession();
+      openAuthModal();
+    }
+
+    // =========================================================================
+    // 8. RENDER SIX UPPER CODEX TEXTBOXES (#0001–#0006) & BREAKDOWN MODAL
+    // =========================================================================
+    function renderUpperCodex() {
+      const grid = document.getElementById('upper-codex-grid');
+      if (!grid) return;
+
+      grid.innerHTML = UPPER_CODEX_ITEMS.map((item, idx) => `
+        <article
+          tabindex="0"
+          role="button"
+          aria-label="Open breakdown for ${item.code} ${escapeHtml(item.title)}"
+          onclick="openCodexBreakdown(${idx})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCodexBreakdown(${idx});}"
+          class="editorial-box p-5 flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded border border-black bg-[#FFFDF5] px-2.5 py-0.5 font-mono text-xs font-bold text-[#B8860B]">
+                ${item.code}
+              </span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-neutral-600">
+                ${escapeHtml(item.tag)}
+              </span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-black leading-snug">
+              ${escapeHtml(item.title)}
+            </h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-neutral-700">
+              ${escapeHtml(item.summary)}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-neutral-200 flex items-center justify-between text-xs font-semibold text-black">
+            <span>Open Breakdown</span>
+            <span class="text-[#B8860B]">→</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openCodexBreakdown(index) {
+      const item = UPPER_CODEX_ITEMS[index];
+      if (!item) return;
+
+      const bodyHtml = `
+        <div class="space-y-4">
+          <div class="rounded-lg border border-black bg-[#FFFDF5] p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Core Maxim · ${item.code}</p>
+            <p class="mt-1 font-serif text-xl font-bold text-black">“${escapeHtml(item.maxim)}”</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-black mb-1">Overview</h4>
+            <p>${escapeHtml(item.summary)}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-black mb-1">Expanded Reflection</h4>
+            <p>${escapeHtml(item.reflection)}</p>
+          </div>
+
+          <div class="rounded-lg border border-black bg-white p-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#B8860B] mb-1">Applied Practice</h4>
+            <p class="text-black font-medium">${escapeHtml(item.practice)}</p>
+          </div>
+        </div>
+      `;
+
+      openModal({
+        eyebrow: `Upper Codex ${item.code} · ${item.tag} · www.godsc.com`,
+        title: item.title,
+        bodyHtml,
+      });
+    }
+
+    // =========================================================================
+    // 9. GOOD STORIES & BAD STORIES RENDERER + MODAL READER
+    // =========================================================================
+    function switchStoryMode(mode) {
+      APP_STATE.storyMode = mode === 'bad' ? 'bad' : 'good';
+      const goodTab = document.getElementById('tab-good-stories');
+      const badTab = document.getElementById('tab-bad-stories');
+
+      if (APP_STATE.storyMode === 'good') {
+        goodTab.className = 'rounded-md px-4 py-2 text-xs sm:text-sm font-semibold btn-gold cursor-pointer';
+        goodTab.setAttribute('aria-selected', 'true');
+        badTab.className = 'rounded-md px-4 py-2 text-xs sm:text-sm font-semibold text-black hover:bg-white cursor-pointer';
+        badTab.setAttribute('aria-selected', 'false');
+      } else {
+        badTab.className = 'rounded-md px-4 py-2 text-xs sm:text-sm font-semibold btn-gold cursor-pointer';
+        badTab.setAttribute('aria-selected', 'true');
+        goodTab.className = 'rounded-md px-4 py-2 text-xs sm:text-sm font-semibold text-black hover:bg-white cursor-pointer';
+        goodTab.setAttribute('aria-selected', 'false');
+      }
+
+      renderStoriesGrid();
+    }
+
+    function renderStoriesGrid() {
+      const grid = document.getElementById('stories-grid');
+      if (!grid) return;
+
+      const isGood = APP_STATE.storyMode === 'good';
+      const list = isGood ? GOOD_STORIES : BAD_STORIES;
+
+      grid.innerHTML = list.map((story, idx) => `
+        <article class="editorial-box p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded border border-black ${isGood ? 'bg-[#FFFDF5] text-[#B8860B]' : 'bg-white text-black'} px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                ${isGood ? 'Good Story' : 'Bad Story'}
+              </span>
+              <span class="text-[11px] text-neutral-500 font-mono">0${idx + 1}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-black">${escapeHtml(story.name)}</h3>
+            <p class="text-[11px] font-semibold text-neutral-600">${escapeHtml(story.era)}</p>
+            <p class="text-xs leading-relaxed text-neutral-700">${escapeHtml(story.summary)}</p>
+          </div>
+
+          <button
+            type="button"
+            onclick="openStoryReader('${APP_STATE.storyMode}', ${idx})"
+            class="btn-outline-black w-full rounded-lg py-2 text-xs font-semibold cursor-pointer"
+          >
+            Read ${isGood ? 'with Zoom/Rotate' : 'in Clean Mode'}
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function openStoryReader(mode, index) {
+      const isGood = mode === 'good';
+      const story = isGood ? GOOD_STORIES[index] : BAD_STORIES[index];
+      if (!story) return;
+
+      APP_STATE.goodZoom = 1;
+      APP_STATE.goodRotate = 0;
+
+      const controlsHtml = isGood ? `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black bg-[#FFFDF5] px-3.5 py-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Good Story Controls</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="adjustGoodTransform(0.15, 0)" class="btn-outline-black rounded px-2.5 py-1 text-xs font-semibold cursor-pointer">Zoom +</button>
+            <button type="button" onclick="adjustGoodTransform(-0.15, 0)" class="btn-outline-black rounded px-2.5 py-1 text-xs font-semibold cursor-pointer">Zoom −</button>
+            <button type="button" onclick="adjustGoodTransform(0, 90)" class="btn-outline-black rounded px-2.5 py-1 text-xs font-semibold cursor-pointer">Rotate 90°</button>
+            <button type="button" onclick="resetGoodTransform()" class="btn-gold rounded px-2.5 py-1 text-xs font-semibold cursor-pointer">Reset</button>
+          </div>
+        </div>
+      ` : `
+        <div class="rounded-lg border border-black bg-white px-3.5 py-2 text-xs font-semibold text-neutral-600">
+          Clean Reading Mode (Bad Stories) — Uncluttered text without zoom or rotation transforms.
+        </div>
+      `;
+
+      const bodyHtml = `
+        <div class="space-y-4">
+          ${controlsHtml}
+          <div class="overflow-hidden rounded-lg border border-black bg-white p-4">
+            <div id="story-transform-canvas" class="transition-transform duration-200 origin-center space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600 border-b border-neutral-200 pb-2">
+                <span class="font-semibold text-black">${escapeHtml(story.era)}</span>
+                <span class="font-semibold text-[#B8860B]">${escapeHtml(story.archetype)}</span>
+              </div>
+              <p class="text-sm leading-relaxed text-black">${escapeHtml(story.summary)}</p>
+              <div class="rounded border border-black bg-[#FFFDF5] p-3.5">
+                <p class="text-xs font-bold uppercase tracking-wider text-black mb-1">Key Takeaway</p>
+                <p class="text-sm text-neutral-800">${escapeHtml(story.lesson)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal({
+        eyebrow: `${isGood ? 'Good Stories' : 'Bad Stories'} · www.godsc.com`,
+        title: story.name,
+        bodyHtml,
+      });
+    }
+
+    function adjustGoodTransform(deltaZoom, deltaRotate) {
+      APP_STATE.goodZoom = Math.min(1.6, Math.max(0.75, Number((APP_STATE.goodZoom + deltaZoom).toFixed(2))));
+      APP_STATE.goodRotate = (APP_STATE.goodRotate + deltaRotate) % 360;
+      applyGoodTransform();
+    }
+
+    function resetGoodTransform() {
+      APP_STATE.goodZoom = 1;
+      APP_STATE.goodRotate = 0;
+      applyGoodTransform();
+    }
+
+    function applyGoodTransform() {
+      const el = document.getElementById('story-transform-canvas');
+      if (!el) return;
+      el.style.transform = `scale(${APP_STATE.goodZoom}) rotate(${APP_STATE.goodRotate}deg)`;
+    }
+
+    // =========================================================================
+    // 10. MIDDLE DIRECTORY OF 1,000 NUMBERED GUIDANCE BOXES (#0001–#1000)
+    // =========================================================================
+    function renderCategoryChips() {
+      const container = document.getElementById('category-chips');
+      if (!container) return;
+
+      container.innerHTML = GUIDANCE_CATEGORIES.map((cat) => {
+        const active = APP_STATE.selectedCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="rounded-full border border-black px-3 py-1 text-xs font-semibold cursor-pointer ${
+              active ? 'bg-[#D4AF37] text-black' : 'bg-white text-black hover:bg-[#FFFDF5]'
+            }"
+          >
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(category) {
+      APP_STATE.selectedCategory = category;
+      APP_STATE.guidancePage = 1;
+      renderCategoryChips();
+      renderGuidanceDirectory();
+    }
+
+    function handleGuidanceFilterChange() {
+      const input = document.getElementById('guidance-search');
+      APP_STATE.searchQuery = (input ? input.value : '').trim().toLowerCase();
+      APP_STATE.guidancePage = 1;
+      renderGuidanceDirectory();
+    }
+
+    function resetGuidanceFilters() {
+      APP_STATE.selectedCategory = 'All';
+      APP_STATE.searchQuery = '';
+      APP_STATE.showAll1000 = false;
+      APP_STATE.guidancePage = 1;
+      const input = document.getElementById('guidance-search');
+      if (input) input.value = '';
+      updateShowAllButtonText();
+      renderCategoryChips();
+      renderGuidanceDirectory();
+    }
+
+    function jumpToRange(startNum) {
+      APP_STATE.selectedCategory = 'All';
+      APP_STATE.searchQuery = '';
+      APP_STATE.showAll1000 = false;
+      const input = document.getElementById('guidance-search');
+      if (input) input.value = '';
+      APP_STATE.guidancePage = Math.max(1, Math.ceil(startNum / APP_STATE.guidancePerPage));
+      updateShowAllButtonText();
+      renderCategoryChips();
+      renderGuidanceDirectory();
+    }
+
+    function toggleShowAll1000() {
+      APP_STATE.showAll1000 = !APP_STATE.showAll1000;
+      APP_STATE.guidancePage = 1;
+      updateShowAllButtonText();
+      renderGuidanceDirectory();
+    }
+
+    function updateShowAllButtonText() {
+      const btn = document.getElementById('toggle-show-all-btn');
+      if (!btn) return;
+      btn.textContent = APP_STATE.showAll1000 ? 'Paginate (24 / page)' : 'Show All 1,000';
+    }
+
+    function getFilteredGuidanceEntries() {
+      const results = [];
+      const q = APP_STATE.searchQuery;
+      const cat = APP_STATE.selectedCategory;
+
+      for (let n = 1; n <= 1000; n++) {
+        const entry = getGuidanceEntry(n);
+        if (cat !== 'All' && entry.category !== cat) continue;
+        if (q) {
+          const numMatch = String(n).includes(q.replace(/^#/, ''));
+          const codeMatch = entry.code.toLowerCase().includes(q);
+          const titleMatch = entry.title.toLowerCase().includes(q);
+          const catMatch = entry.category.toLowerCase().includes(q);
+          if (!numMatch && !codeMatch && !titleMatch && !catMatch) continue;
+        }
+        results.push(entry);
+      }
+      return results;
+    }
+
+    function renderGuidanceDirectory() {
+      const grid = document.getElementById('guidance-grid');
+      const statsEl = document.getElementById('directory-stats');
+      const pageIndicator = document.getElementById('page-indicator');
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+      const jumpInput = document.getElementById('page-jump-input');
+
+      if (!grid) return;
+
+      const filtered = getFilteredGuidanceEntries();
+      const total = filtered.length;
+      const perPage = APP_STATE.showAll1000 ? Math.max(1, total) : APP_STATE.guidancePerPage;
+      const totalPages = Math.max(1, Math.ceil(total / perPage));
+
+      if (APP_STATE.guidancePage > totalPages) {
+        APP_STATE.guidancePage = totalPages;
+      }
+
+      const startIdx = (APP_STATE.guidancePage - 1) * perPage;
+      const endIdx = Math.min(total, startIdx + perPage);
+      const visibleEntries = filtered.slice(startIdx, endIdx);
+
+      if (statsEl) {
+        statsEl.textContent = total === 0
+          ? 'Showing 0 of 1,000'
+          : `Showing ${startIdx + 1}–${endIdx} of ${total} (Total Index: 1,000)`;
+      }
+
+      if (pageIndicator) {
+        pageIndicator.textContent = `Page ${APP_STATE.guidancePage} of ${totalPages}`;
+      }
+
+      if (prevBtn) prevBtn.disabled = APP_STATE.guidancePage <= 1;
+      if (nextBtn) nextBtn.disabled = APP_STATE.guidancePage >= totalPages;
+      if (jumpInput) jumpInput.max = String(totalPages);
+
+      if (visibleEntries.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full editorial-box p-8 text-center space-y-3">
+            <p class="font-serif text-xl font-bold text-black">No guidance treatises matched your filter.</p>
+            <button type="button" onclick="resetGuidanceFilters()" class="btn-gold rounded-lg px-4 py-2 text-xs font-semibold cursor-pointer">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = visibleEntries.map((entry) => `
+        <article
+          tabindex="0"
+          role="button"
+          aria-label="Read guidance treatise ${entry.code} ${escapeHtml(entry.title)}"
+          onclick="openGuidanceTreatise(${entry.num})"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openGuidanceTreatise(${entry.num});}"
+          class="editorial-box p-4 flex flex-col justify-between space-y-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+        >
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-[#B8860B]">${entry.code}</span>
+              <span class="rounded border border-black bg-[#FFFDF5] px-2 py-0.5 text-[10px] font-semibold text-black">
+                ${escapeHtml(entry.category)}
+              </span>
+            </div>
+            <h3 class="font-serif text-base font-bold text-black leading-snug">
+              ${escapeHtml(entry.title.replace(/\s*\(#\d+\)$/, ''))}
+            </h3>
+            <p class="text-xs leading-relaxed text-neutral-600 line-clamp-2">
+              ${escapeHtml(entry.summary)}
+            </p>
+          </div>
+          <div class="text-[11px] font-semibold text-black flex items-center justify-between pt-2 border-t border-neutral-100">
+            <span>Treatise I–VIII</span>
+            <span class="text-[#B8860B]">Read →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function changePage(delta) {
+      APP_STATE.guidancePage = Math.max(1, APP_STATE.guidancePage + delta);
+      renderGuidanceDirectory();
+    }
+
+    function handlePageJump(event) {
+      event.preventDefault();
+      const input = document.getElementById('page-jump-input');
+      const target = parseInt(input.value, 10);
+      if (!Number.isNaN(target) && target >= 1) {
+        APP_STATE.guidancePage = target;
+        renderGuidanceDirectory();
+      }
+    }
+
+    function openGuidanceTreatise(num) {
+      const entry = getGuidanceEntry(num);
+      const sections = buildRomanTreatise(entry);
+
+      const bodyHtml = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black bg-[#FFFDF5] px-4 py-2.5 text-xs">
+            <span class="font-mono font-bold text-[#B8860B]">Guidance Box ${entry.code} of #1000</span>
+            <span class="font-semibold text-black">Category: ${escapeHtml(entry.category)}</span>
+          </div>
+
+          <div class="space-y-4">
+            ${sections.map((sec) => `
+              <section class="border-b border-neutral-200 pb-3 last:border-b-0">
+                <h4 class="font-serif text-lg font-bold text-black">
+                  <span class="text-[#B8860B] mr-2">${sec.numeral}.</span>${escapeHtml(sec.heading)}
+                </h4>
+                <p class="mt-1 text-sm leading-relaxed text-neutral-800">${escapeHtml(sec.text)}</p>
+              </section>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      openModal({
+        eyebrow: `Roman-Numeral Treatise (I–VIII) · www.godsc.com`,
+        title: `${entry.code} — ${entry.title.replace(/\s*\(#\d+\)$/, '')}`,
+        bodyHtml,
+      });
+    }
+
+    // =========================================================================
+    // 11. PERSISTENT CONTACT FORM (cserbiano909@gmail.com)
+    // =========================================================================
+    function getSavedMessages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.messages);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('contact-name');
+      const emailEl = document.getElementById('contact-email');
+      const subjectEl = document.getElementById('contact-subject');
+      const messageEl = document.getElementById('contact-message');
+      const statusEl = document.getElementById('contact-status');
+
+      const record = {
+        id: String(Date.now()),
+        to: 'cserbiano909@gmail.com',
+        name: nameEl.value.trim(),
+        email: emailEl.value.trim(),
+        subject: subjectEl.value.trim(),
+        message: messageEl.value.trim(),
+        savedAt: new Date().toLocaleString(),
+      };
+
+      const messages = getSavedMessages();
+      messages.unshift(record);
+      localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(messages));
+
+      nameEl.value = '';
+      emailEl.value = '';
+      subjectEl.value = '';
+      messageEl.value = '';
+
+      if (statusEl) {
+        statusEl.textContent = 'Saved to localStorage for cserbiano909@gmail.com';
+      }
+
+      renderSavedMessages();
+    }
+
+    function clearSavedMessages() {
+      localStorage.removeItem(STORAGE_KEYS.messages);
+      renderSavedMessages();
+    }
+
+    function renderSavedMessages() {
+      const listEl = document.getElementById('saved-messages-list');
+      const countEl = document.getElementById('saved-messages-count');
+      const messages = getSavedMessages();
+
+      if (countEl) countEl.textContent = String(messages.length);
+      if (!listEl) return;
+
+      if (messages.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-neutral-500">No messages saved yet. Submissions route to cserbiano909@gmail.com.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = messages.map((m) => `
+        <div class="rounded-lg border border-black bg-[#FFFDF5] p-3 text-xs space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-black">${escapeHtml(m.subject)}</span>
+            <span class="font-mono text-[11px] text-[#B8860B]">→ cserbiano909@gmail.com</span>
+          </div>
+          <p class="text-neutral-700">${escapeHtml(m.message)}</p>
+          <div class="text-[11px] text-neutral-500">
+            From ${escapeHtml(m.name)} (${escapeHtml(m.email)}) · ${escapeHtml(m.savedAt)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 12. SHARED MODAL & UTILITIES
+    // =========================================================================
+    function openModal({ eyebrow, title, bodyHtml }) {
+      const modal = document.getElementById('app-modal');
+      const eyebrowEl = document.getElementById('modal-eyebrow');
+      const titleEl = document.getElementById('modal-title');
+      const bodyEl = document.getElementById('modal-body');
+
+      if (eyebrowEl) eyebrowEl.textContent = eyebrow || 'www.godsc.com';
+      if (titleEl) titleEl.textContent = title || '';
+      if (bodyEl) bodyEl.innerHTML = bodyHtml || '';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    document.getElementById('app-modal').addEventListener('click', (event) => {
+      if (event.target.id === 'app-modal') {
+        closeModal();
+      }
+    });
+
+    // =========================================================================
+    // 13. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguageStrings();
+      applyRegionBanner();
+      renderSessionButton();
+      renderUpperCodex();
+      renderStoriesGrid();
+      renderCategoryChips();
+      renderGuidanceDirectory();
+      renderSavedMessages();
+      checkPersistedRsLock();
+
+      // Fast automatic dismissal of #godsc-loader
+      setTimeout(() => {
+        dismissLoader();
+      }, 650);
+    });
+  </script>
+</body>
+</html>
